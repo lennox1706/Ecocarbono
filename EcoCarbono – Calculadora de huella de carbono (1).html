@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EcoCarbono – Calculadora de huella de carbono</title>
+<style>
+:root{--bg:#f1f7f3;--card:#fff;--ink:#14302c;--mut:#4d625e;--line:#cdd9d5;--acc:#0f6b5c;--acc2:#c9820a;--on:#fff;--err:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b19;--card:#172825;--ink:#e6f0ed;--mut:#9fb5b0;--line:#2c4540;--acc:#4fd1b5;--acc2:#f0b43c;--on:#0f1b19;--err:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0f1b19;--card:#172825;--ink:#e6f0ed;--mut:#9fb5b0;--line:#2c4540;--acc:#4fd1b5;--acc2:#f0b43c;--on:#0f1b19;--err:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:920px;margin:0 auto;padding:12px 16px 40px}
+h1,h2,h3,button,label,summary,.nav a,.nav button,.tabs button{font-family:"Trebuchet MS",Verdana,sans-serif}
+h1{font-size:1.4rem;margin:0;color:var(--acc)}
+h2{font-size:1.5rem;margin:8px 0 12px}
+h3{font-size:1.05rem;margin:0 0 10px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.top{max-width:920px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a,.nav button.mb{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;border-radius:6px;background:none;border:0;margin:0;cursor:pointer}
+.nav a:hover,.nav button.mb:hover,#menu a:hover{background:var(--bg)}
+a[aria-current="page"]{color:var(--on)!important;background:var(--acc)!important}
+.more{position:relative}
+.dd{display:none;position:absolute;right:0;top:100%;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;z-index:5}
+.dd.open{display:block}
+.burger{display:none;margin:0;width:48px;padding:0;font-size:1.5rem;background:var(--card);color:var(--ink);border:1px solid var(--line);align-items:center;justify-content:center}
+#menu{display:none;max-width:920px;margin:0 auto;padding:0 16px 10px}
+#menu a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font:600 1rem "Trebuchet MS",Verdana,sans-serif;border-radius:6px}
+@media(max-width:720px){.nav{display:none}.burger{display:flex}#menu.open{display:block}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.hero{border-left:6px solid var(--acc)}
+.hero h2{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1}
+.lead,.note{color:var(--mut)}
+.note{font-size:.85rem}
+.hint{color:var(--mut);font-size:.8rem;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+select,input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+input[aria-invalid="true"],select[aria-invalid="true"]{border:2px solid var(--err)}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+button.p,.cta{display:inline-flex;align-items:center;font-weight:700;font-size:1.05rem;background:var(--acc);color:var(--on);border:0;border-radius:8px;padding:12px 22px;min-height:48px;cursor:pointer;margin-top:16px;text-decoration:none}
+button.sec{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 18px;min-height:48px;margin:16px 0 0 8px;font-weight:600;cursor:pointer}
+.err{color:var(--err);font-weight:700}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;margin:0 0 -2px;padding:10px 14px;min-height:44px;font-weight:600;font-size:.95rem;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.big{font:700 3.2rem/1 "Trebuchet MS",Verdana,sans-serif;color:var(--acc)}
+.big small{font-size:1rem;color:var(--mut);font-weight:400}
+.row{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;margin:8px 0;font-size:.92rem}
+@media(max-width:480px){.row{grid-template-columns:110px 1fr 76px;font-size:.82rem}}
+.track{background:var(--bg);border:1px solid var(--line);border-radius:4px;height:16px;overflow:hidden}
+.fill{height:100%;background:var(--acc)}
+.fill.b{background:var(--acc2)}
+.row span:last-child{text-align:right}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
+.f2{display:grid;grid-template-columns:1fr 100px;gap:8px;align-items:center;margin:6px 0;font-size:.9rem}
+.f2 input{min-height:36px;padding:4px 8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<h1>EcoCarbono</h1>
+<nav class="nav" aria-label="Principal">
+<a href="#inicio" data-r="inicio">Inicio</a><a href="#calculadora" data-r="calculadora">Calculadora</a><a href="#resultados" data-r="resultados">Resultados</a><a href="#universidad" data-r="universidad">Huella universitaria</a>
+<div class="more"><button class="mb" id="more" type="button" aria-expanded="false" aria-controls="dd">Más ▾</button>
+<div class="dd" id="dd"><a href="#encuesta" data-r="encuesta">Encuesta</a><a href="#como-se-calcula" data-r="como-se-calcula">Cómo se calcula</a><a href="#factores" data-r="factores">Factores de emisión</a><a href="#fuentes" data-r="fuentes">Fuentes de información</a></div></div>
+</nav>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">&#9776;</button>
+</div>
+<nav id="menu" aria-label="Menú de navegación">
+<a href="#inicio" data-r="inicio">Inicio</a><a href="#calculadora" data-r="calculadora">Calculadora</a><a href="#resultados" data-r="resultados">Resultados</a><a href="#universidad" data-r="universidad">Huella universitaria</a><a href="#encuesta" data-r="encuesta">Encuesta</a><a href="#informacion" data-r="informacion">Información</a>
+</nav>
+</header>
+<main>
+
+<section id="v-inicio" class="view">
+<div class="card hero">
+<h2>¿Cuánto CO₂ emites al llegar a la UTN?</h2>
+<p class="lead">Calcula la huella de carbono de tu trayecto y compárala con otros medios de transporte y con la huella medida de la universidad.</p>
+<a class="cta" href="#calculadora">Calcular mi huella</a>
+</div>
+<div class="card"><h3>Huella medida de la universidad (2025)</h3><div class="uni"></div><p class="note uniTot"></p></div>
+</section>
+
+<section id="v-calculadora" class="view" hidden>
+<h2>Calculadora</h2>
+<div class="card">
+<h3>Tu trayecto</h3>
+<label for="medio">¿Cómo llegas a la universidad?</label>
+<select id="medio"></select>
+<label for="km">Distancia de ida (km)</label>
+<input id="km" type="number" min="0" max="200" step="0.5" value="10" inputmode="decimal" required aria-describedby="msg">
+<p class="hint">Solo un tramo: el cálculo ya cuenta la vuelta. Rango: 0 a 200 km.</p>
+<label for="dias">Días por semana en el campus</label>
+<input id="dias" type="number" min="0" max="7" step="1" value="4" inputmode="numeric" required aria-describedby="msg">
+<p class="hint">De 0 a 7 días.</p>
+<label for="sem">Semanas por año</label>
+<input id="sem" type="number" min="1" max="52" step="1" value="40" inputmode="numeric" required aria-describedby="msg">
+<p class="hint">Valor sugerido: 40 (semanas con clases). De 1 a 52.</p>
+<button id="calc" class="p" type="button">Calcular mi huella</button><button id="reset" class="sec" type="button">Restablecer</button>
+<p id="msg" class="note" role="status"></p>
+</div>
+</section>
+
+<section id="v-resultados" class="view" hidden>
+<h2>Resultados</h2>
+<div class="card">
+<div class="tabs" role="tablist" aria-label="Tipos de resultado">
+<button role="tab" id="tb-personal" aria-controls="tp-personal" aria-selected="true" data-t="personal">Personal</button>
+<button role="tab" id="tb-comparacion" aria-controls="tp-comparacion" aria-selected="false" tabindex="-1" data-t="comparacion">Comparación</button>
+<button role="tab" id="tb-universidad" aria-controls="tp-universidad" aria-selected="false" tabindex="-1" data-t="universidad">Universidad</button>
+</div>
+<div role="tabpanel" id="tp-personal" aria-labelledby="tb-personal" aria-live="polite">
+<h3>Tu huella de carbono</h3>
+<div class="big"><span id="anual">0</span> <small>kg CO₂ al año</small></div>
+<p class="note">Resultado de tu transporte universitario.</p>
+<div id="own"></div><p id="txt"></p>
+</div>
+<div role="tabpanel" id="tp-comparacion" aria-labelledby="tb-comparacion" hidden>
+<h3>Mismo trayecto en otros medios</h3><div id="comp"></div>
+<p class="note">Cambia el medio en la calculadora para ver la diferencia.</p>
+</div>
+<div role="tabpanel" id="tp-universidad" aria-labelledby="tb-universidad" hidden>
+<h3>Emisiones de la universidad (2025)</h3><div class="uni"></div><p class="note uniTot"></p>
+<a href="#universidad">Ver huella universitaria completa</a>
+</div>
+</div>
+</section>
+
+<section id="v-universidad" class="view" hidden>
+<h2>Huella universitaria</h2>
+<div class="card">
+<div class="uni"></div><p class="note uniTot"></p>
+<label for="pob">Personas en el campus (opcional, para el promedio)</label>
+<input id="pob" type="number" min="0" step="1" placeholder="Ej.: número de estudiantes y funcionarios" inputmode="numeric">
+<p id="pp" class="note"></p>
+<p class="note">El total en CO₂e incluye solo diésel, gasolina y electricidad.</p>
+</div>
+<div class="card"><h3>Otros consumos y residuos (2025)</h3>
+<div class="grid"><div><div class="big" style="font-size:2rem">6 339 <small>m³ de agua</small></div><p class="note">Consumo humano, medidor NIS 542-5276.</p></div>
+<div><div class="big" style="font-size:2rem">183 <small>resmas de papel</small></div><p class="note">Papel de oficina.</p></div></div>
+<h3 style="margin-top:16px">Residuos generados (kg)</h3><div id="res"></div><p id="resTxt"></p>
+<p class="note">Se muestran en sus propias unidades y no se suman al total de CO₂e, porque el registro no trae factores de emisión para ellos. El registro marca 0 kg de residuos orgánicos, vidrio y chatarra.</p></div>
+</section>
+
+<section id="v-encuesta" class="view" hidden>
+<h2>Encuesta</h2>
+<div class="card"><h3>Cómo llegan las personas encuestadas</h3><div id="enc"></div>
+<p class="note">Formulario con 13 respuestas. Es una tendencia, no un dato de toda la universidad.</p></div>
+</section>
+
+<section id="v-informacion" class="view" hidden>
+<h2>Información</h2>
+<div class="card">
+<details id="d-como-se-calcula"><summary>Cómo se calcula</summary>
+<p><b>Fórmula:</b> factor (kg CO₂ por km) × km de ida × 2 (ida y vuelta) × días por semana × semanas por año.</p>
+<p class="note">kg CO₂ = kilogramos de dióxido de carbono. kWh = kilovatio-hora de electricidad.</p></details>
+<details id="d-factores"><summary>Factores de emisión (puedes editarlos)</summary>
+<div id="fac"></div>
+<p class="note">Los factores de combustible y de transporte son valores de referencia aproximados: verifícalos con la tabla vigente del IMN antes de usarlos en un informe.</p></details>
+<details id="d-fuentes"><summary>Fuentes de información</summary>
+<p class="note">Consumos: Registros de consumos varios 2025‑2026 (diésel 19 907,09 l; gasolina 5 858,29 l; electricidad 333 772 kWh).</p>
+<p class="note">Electricidad: 0,114 kg CO₂e/kWh, factor 2024 del IMN (15.ª edición, 2025).</p>
+<p class="note">Agua, papel y residuos: mismo registro de consumos (cuadros 8, 20, 23 y 26, año 2025).</p>
+<p class="note">Encuesta: formulario con 13 respuestas.</p></details>
+</div>
+</section>
+
+</main>
+<script>
+(function(){
+var medios=[["Autobús",0.10,5],["Automóvil propio/compartido",0.17,3],["Motocicleta",0.10,1],["Taxi",0.17,0],["Caminando",0,1],["Ninguno (no me desplazo)",0,3]];
+var fc={diesel:2.68,gasolina:2.31,elec:0.114};
+var uni={diesel:19907.09,gasolina:5858.29,elec:333772};
+var $=function(i){return document.getElementById(i)};
+var $$=function(q){return Array.prototype.slice.call(document.querySelectorAll(q))};
+var fmt=function(n,d){return n.toLocaleString("es-CR",{maximumFractionDigits:d==null?0:d})};
+var sel=$("medio");
+sel.add(new Option("Seleccionar",""));medios.forEach(function(m,i){sel.add(new Option(m[0],i))});
+function filaF(id,label,val){return '<div class="f2"><label for="'+id+'" style="margin:0;font-weight:400">'+label+'</label><input id="'+id+'" type="number" step="0.001" min="0" value="'+val+'"></div>'}
+var h='';medios.forEach(function(m,i){h+=filaF("fm"+i,"Transporte: "+m[0]+" (kg CO₂/km por persona)",m[1])});
+h+=filaF("fd","Diésel (kg CO₂/l)",fc.diesel)+filaF("fg","Gasolina (kg CO₂/l)",fc.gasolina)+filaF("fe","Electricidad (kg CO₂e/kWh)",fc.elec);
+$("fac").innerHTML=h;
+function bar(label,pct,val,b){return '<div class="row"><span>'+label+'</span><div class="track" role="img" aria-label="'+label+': '+val+'"><div class="fill'+(b?' b':'')+'" style="width:'+Math.max(pct,0.5)+'%"></div></div><span>'+val+'</span></div>'}
+function fm(i){return parseFloat($("fm"+i).value)||0}
+function anual(i){return fm(i)*parseFloat($("km").value)*2*parseFloat($("dias").value)*parseFloat($("sem").value)}
+function uniTot(){var d=(parseFloat($("fd").value)||0)*uni.diesel,g=(parseFloat($("fg").value)||0)*uni.gasolina,e=(parseFloat($("fe").value)||0)*uni.elec;return{d:d,g:g,e:e,t:d+g+e}}
+function check(){var e=[],km=parseFloat($("km").value),d=parseFloat($("dias").value),w=parseFloat($("sem").value);
+ if(sel.value==="")e.push(["medio","Selecciona cómo llegas a la universidad."]);
+ if(isNaN(km))e.push(["km","Escribe la distancia en km (por ejemplo 10)."]);else if(km<0)e.push(["km","La distancia no puede ser negativa: escribe 0 o más."]);else if(km>200)e.push(["km","Más de 200 km parece un error: revisa la distancia."]);
+ if(isNaN(d)||d<0||d>7)e.push(["dias","Los días por semana van de 0 a 7."]);
+ if(isNaN(w)||w<1||w>52)e.push(["sem","Las semanas por año van de 1 a 52."]);
+ return e}
+var ok=true;
+function render(){
+ var i=parseInt(sel.value,10),u=uniTot(),er=check(),bad=er.map(function(x){return x[0]});ok=!er.length;
+ ["medio","km","dias","sem"].forEach(function(id){$(id).setAttribute("aria-invalid",bad.indexOf(id)>-1)});
+ if(!ok){
+  $("msg").className="note err";$("msg").textContent=er.map(function(x){return x[1]}).join(" ");
+  $("anual").textContent="—";$("own").innerHTML="";$("txt").textContent="Aún no hay resultado: corrige los datos en la calculadora y aparecerá solo.";$("comp").innerHTML="";
+ }else{
+  var a=anual(i),vals=medios.map(function(m,k){return anual(k)}),mx=Math.max.apply(null,vals.concat([1]));
+  $("msg").className="note";$("msg").textContent="Datos completos. Resultado actualizado.";
+  $("anual").textContent=fmt(a);
+  $("own").innerHTML=bar(medios[i][0],a/mx*100,fmt(a)+" kg",true);
+  $("txt").textContent=a===0?"Tu trayecto no genera emisiones directas. ¡Es la opción más baja!":(u.t>0?"Equivale a "+fmt(a/u.t*100,3)+" % de la huella medida de la universidad (combustibles y electricidad).":"");
+  $("comp").innerHTML=medios.map(function(m,k){return bar(m[0],vals[k]/mx*100,fmt(vals[k])+" kg",k===i)}).join("");
+ }
+ var tot=medios.reduce(function(s,m){return s+m[2]},0);
+ $("enc").innerHTML=medios.map(function(m){return bar(m[0],m[2]/tot*100,m[2]+" ("+fmt(m[2]/tot*100,1)+" %)")}).join("");
+ var items=[["Diésel",u.d],["Gasolina",u.g],["Electricidad",u.e]];
+ var uh=items.map(function(x){return bar(x[0],u.t>0?x[1]/u.t*100:0,fmt(x[1]/1000,1)+" t")}).join("");
+ $$(".uni").forEach(function(el){el.innerHTML=uh});
+ $$(".uniTot").forEach(function(el){el.textContent="Total medido: "+fmt(u.t/1000,1)+" toneladas de CO₂e en 2025."});
+ var rs=[["Ordinarios (no valorizables)",1325.76],["Papel y cartón",320.48],["Envases plásticos",229.83],["Tetra brik",28.35],["Aluminio y latón",23.71]],rn=rs[0][1],rv=602.37;
+ $("res").innerHTML=rs.map(function(x,k){return bar(x[0],x[1]/rn*100,fmt(x[1],1)+" kg",k===0)}).join("");
+ $("resTxt").textContent="Del total de residuos ("+fmt(rn+rv,1)+" kg), el "+fmt(rv/(rn+rv)*100,1)+" % es valorizable.";
+ var p=parseFloat($("pob").value)||0;
+ $("pp").textContent=p>0?"Promedio: "+fmt(u.t/p,0)+" kg CO₂e por persona al año (solo combustibles y electricidad de la institución).":"";
+}
+function selTab(n,f){$$(".tabs button").forEach(function(b){var on=b.dataset.t===n;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$("tp-"+b.dataset.t).hidden=!on;if(on&&f)b.focus()})}
+$$(".tabs button").forEach(function(b){b.addEventListener("click",function(){selTab(b.dataset.t)});b.addEventListener("keydown",function(e){var t=["personal","comparacion","universidad"],k=t.indexOf(b.dataset.t);if(e.key==="ArrowRight")selTab(t[(k+1)%3],1);if(e.key==="ArrowLeft")selTab(t[(k+2)%3],1)})});
+var bg=$("burger"),mn=$("menu"),mb=$("more"),dd=$("dd");
+function tMenu(o){mn.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú");bg.innerHTML=o?"&#10005;":"&#9776;"}
+function tMore(o){dd.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)}
+bg.addEventListener("click",function(){tMenu(!mn.classList.contains("open"))});
+mb.addEventListener("click",function(e){e.stopPropagation();tMore(!dd.classList.contains("open"))});
+document.addEventListener("click",function(){tMore(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(mn.classList.contains("open")){tMenu(false);bg.focus()}if(dd.classList.contains("open")){tMore(false);mb.focus()}}});
+var extra=["como-se-calcula","factores","fuentes"];
+function route(){
+ var r=(location.hash||"#inicio").slice(1),v=r,det=null;
+ if(extra.indexOf(r)>-1){v="informacion";det=r}
+ if(!$("v-"+v))v=r="inicio";
+ $$(".view").forEach(function(s){s.hidden=s.id!=="v-"+v});
+ $$("[data-r]").forEach(function(a){var on=a.dataset.r===r;if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(det){var d=$("d-"+det);d.open=true;d.scrollIntoView()}else window.scrollTo(0,0);
+ tMenu(false);tMore(false);
+}
+window.addEventListener("hashchange",route);
+$("calc").addEventListener("click",function(){render();if(ok){selTab("personal");location.hash="resultados"}});
+$("reset").addEventListener("click",function(){sel.value="";$("km").value=10;$("dias").value=4;$("sem").value=40;render()});
+$$("input,select").forEach(function(el){el.addEventListener("input",render)});
+render();route();
+})();
+</script>
+</body>
+</html>
