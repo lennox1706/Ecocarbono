@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EcoCarbono – Calculadora de huella de carbono</title>
 <style>
-:root{--bg:#f1f7f3;--card:#fff;--ink:#14302c;--mut:#4d625e;--line:#cdd9d5;--acc:#0f6b5c;--acc2:#c9820a;--on:#fff;--err:#b3261e;
+:root{--bg:#F6EFE0;--card:#fff;--ink:#173A57;--mut:#7C6259;--line:#E9DCC3;--acc:#1B6CA8;--acc2:#F2C14E;--on:#fff;--err:#C0392B;--turq:#4FD1B8;--terra:#D1724F;--sky:#A8DADC;--sun:#F2C14E;--brick:#C0392B;--track:#E9DCC3;--sand:#E9DCC3;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b19;--card:#172825;--ink:#e6f0ed;--mut:#9fb5b0;--line:#2c4540;--acc:#4fd1b5;--acc2:#f0b43c;--on:#0f1b19;--err:#ff8a80}}
-:root[data-theme="dark"]{--bg:#0f1b19;--card:#172825;--ink:#e6f0ed;--mut:#9fb5b0;--line:#2c4540;--acc:#4fd1b5;--acc2:#f0b43c;--on:#0f1b19;--err:#ff8a80}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
@@ -17,7 +15,7 @@ h1,h2,h3,button,label,summary,.nav a,.nav button,.tabs button{font-family:"Trebu
 h1{font-size:1.4rem;margin:0;color:var(--acc)}
 h2{font-size:1.5rem;margin:8px 0 12px}
 h3{font-size:1.05rem;margin:0 0 10px}
-header{background:var(--card);border-bottom:1px solid var(--line)}
+header{background:var(--card);border-bottom:3px solid var(--turq)}
 .top{max-width:920px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .nav{display:flex;gap:4px;align-items:center}
 .nav a,.nav button.mb{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;border-radius:6px;background:none;border:0;margin:0;cursor:pointer}
@@ -26,12 +24,12 @@ a[aria-current="page"]{color:var(--on)!important;background:var(--acc)!important
 .more{position:relative}
 .dd{display:none;position:absolute;right:0;top:100%;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;z-index:5}
 .dd.open{display:block}
-.burger{display:none;margin:0;width:48px;padding:0;font-size:1.5rem;background:var(--card);color:var(--ink);border:1px solid var(--line);align-items:center;justify-content:center}
+.burger{display:none;margin:0;width:48px;padding:0;font-size:1.6rem;background:var(--card);color:var(--acc);border:0;align-items:center;justify-content:center}
 #menu{display:none;max-width:920px;margin:0 auto;padding:0 16px 10px}
 #menu a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font:600 1rem "Trebuchet MS",Verdana,sans-serif;border-radius:6px}
 @media(max-width:720px){.nav{display:none}.burger{display:flex}#menu.open{display:block}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
-.hero{border-left:6px solid var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.hero{border-left:6px solid var(--turq)}
 .hero h2{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1}
 .lead,.note{color:var(--mut)}
 .note{font-size:.85rem}
@@ -42,19 +40,22 @@ label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
 select,input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
 input[aria-invalid="true"],select[aria-invalid="true"]{border:2px solid var(--err)}
 :focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-button.p,.cta{display:inline-flex;align-items:center;font-weight:700;font-size:1.05rem;background:var(--acc);color:var(--on);border:0;border-radius:8px;padding:12px 22px;min-height:48px;cursor:pointer;margin-top:16px;text-decoration:none}
+button.p,.cta{display:inline-flex;align-items:center;font-weight:700;font-size:1.05rem;background:var(--acc);color:var(--on);border:0;border-radius:10px;padding:12px 22px;min-height:48px;cursor:pointer;margin-top:16px;text-decoration:none}
 button.sec{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 18px;min-height:48px;margin:16px 0 0 8px;font-weight:600;cursor:pointer}
 .err{color:var(--err);font-weight:700}
 .tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:14px;overflow-x:auto}
 .tabs button{background:none;border:0;border-bottom:4px solid transparent;margin:0 0 -2px;padding:10px 14px;min-height:44px;font-weight:600;font-size:.95rem;color:var(--mut);cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected="true"]{color:var(--acc);border-bottom-color:var(--acc)}
-.big{font:700 3.2rem/1 "Trebuchet MS",Verdana,sans-serif;color:var(--acc)}
+.tabs button[aria-selected="true"]{color:var(--acc);border-bottom-color:var(--turq)}
+.big{font:700 3.2rem/1 "Trebuchet MS",Verdana,sans-serif;color:var(--terra)}
 .big small{font-size:1rem;color:var(--mut);font-weight:400}
 .row{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;margin:8px 0;font-size:.92rem}
 @media(max-width:480px){.row{grid-template-columns:110px 1fr 76px;font-size:.82rem}}
-.track{background:var(--bg);border:1px solid var(--line);border-radius:4px;height:16px;overflow:hidden}
-.fill{height:100%;background:var(--acc)}
-.fill.b{background:var(--acc2)}
+.track{background:var(--track);border:1px solid var(--line);border-radius:8px;height:14px;overflow:hidden}
+.fill{height:100%;background:var(--turq);border-radius:8px}
+.fill.b{background:var(--sun)}
+.chip{display:inline-block;padding:5px 14px;border-radius:20px;font:700 .85rem "Trebuchet MS",Verdana,sans-serif;color:#173A57;margin:6px 8px 6px 0}
+.tip{margin-top:16px;padding:14px;border-radius:12px;background:var(--sand);font-size:.95rem}
+.tip b{display:block;color:var(--mut);font-family:"Trebuchet MS",Verdana,sans-serif;margin-bottom:2px}
 .row span:last-child{text-align:right}
 details{border-top:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
@@ -87,6 +88,7 @@ summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:
 <a class="cta" href="#calculadora">Calcular mi huella</a>
 </div>
 <div class="card"><h3>Huella medida de la universidad (2025)</h3><div class="uni"></div><p class="note uniTot"></p></div>
+<div class="card"><h3>Emisión de tu trayecto</h3><span class="chip" style="background:#4FD1B8">Baja</span><span class="chip" style="background:#F2C14E">Media</span><span class="chip" style="background:#C0392B;color:#fff">Alta</span></div>
 </section>
 
 <section id="v-calculadora" class="view" hidden>
@@ -120,8 +122,9 @@ summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:
 <div role="tabpanel" id="tp-personal" aria-labelledby="tb-personal" aria-live="polite">
 <h3>Tu huella de carbono</h3>
 <div class="big"><span id="anual">0</span> <small>kg CO₂ al año</small></div>
+<span id="nivel" class="chip" hidden></span>
 <p class="note">Resultado de tu transporte universitario.</p>
-<div id="own"></div><p id="txt"></p>
+<div id="own"></div><p id="txt"></p><div class="tip" id="tip" hidden></div>
 </div>
 <div role="tabpanel" id="tp-comparacion" aria-labelledby="tb-comparacion" hidden>
 <h3>Mismo trayecto en otros medios</h3><div id="comp"></div>
@@ -188,7 +191,8 @@ function filaF(id,label,val){return '<div class="f2"><label for="'+id+'" style="
 var h='';medios.forEach(function(m,i){h+=filaF("fm"+i,"Transporte: "+m[0]+" (kg CO₂/km por persona)",m[1])});
 h+=filaF("fd","Diésel (kg CO₂/l)",fc.diesel)+filaF("fg","Gasolina (kg CO₂/l)",fc.gasolina)+filaF("fe","Electricidad (kg CO₂e/kWh)",fc.elec);
 $("fac").innerHTML=h;
-function bar(label,pct,val,b){return '<div class="row"><span>'+label+'</span><div class="track" role="img" aria-label="'+label+': '+val+'"><div class="fill'+(b?' b':'')+'" style="width:'+Math.max(pct,0.5)+'%"></div></div><span>'+val+'</span></div>'}
+function lvl(f){return f>=0.15?"#C0392B":f>=0.08?"#F2C14E":"#4FD1B8"}
+function bar(label,pct,val,b,c){return '<div class="row"><span>'+label+'</span><div class="track" role="img" aria-label="'+label+': '+val+'"><div class="fill'+(b?' b':'')+'" style="width:'+Math.max(pct,0.5)+'%'+(c?';background:'+c:'')+'"></div></div><span>'+val+'</span></div>'}
 function fm(i){return parseFloat($("fm"+i).value)||0}
 function anual(i){return fm(i)*parseFloat($("km").value)*2*parseFloat($("dias").value)*parseFloat($("sem").value)}
 function uniTot(){var d=(parseFloat($("fd").value)||0)*uni.diesel,g=(parseFloat($("fg").value)||0)*uni.gasolina,e=(parseFloat($("fe").value)||0)*uni.elec;return{d:d,g:g,e:e,t:d+g+e}}
@@ -204,14 +208,16 @@ function render(){
  ["medio","km","dias","sem"].forEach(function(id){$(id).setAttribute("aria-invalid",bad.indexOf(id)>-1)});
  if(!ok){
   $("msg").className="note err";$("msg").textContent=er.map(function(x){return x[1]}).join(" ");
-  $("anual").textContent="—";$("own").innerHTML="";$("txt").textContent="Aún no hay resultado: corrige los datos en la calculadora y aparecerá solo.";$("comp").innerHTML="";
+  $("anual").textContent="—";$("own").innerHTML="";$("nivel").hidden=true;$("tip").hidden=true;$("txt").textContent="Aún no hay resultado: corrige los datos en la calculadora y aparecerá solo.";$("comp").innerHTML="";
  }else{
   var a=anual(i),vals=medios.map(function(m,k){return anual(k)}),mx=Math.max.apply(null,vals.concat([1]));
   $("msg").className="note";$("msg").textContent="Datos completos. Resultado actualizado.";
   $("anual").textContent=fmt(a);
-  $("own").innerHTML=bar(medios[i][0],a/mx*100,fmt(a)+" kg",true);
+  $("own").innerHTML=bar(medios[i][0],a/mx*100,fmt(a)+" kg",false,lvl(fm(i)));
+  var nv=$("nivel"),f=fm(i);nv.hidden=false;nv.textContent=f>=0.15?"Emisión alta":f>=0.08?"Emisión media":"Emisión baja";nv.style.background=lvl(f);nv.style.color=f>=0.15?"#fff":"#173A57";
+  var tp=$("tip"),ah=a-anual(0);tp.hidden=false;tp.innerHTML='<b>Un cambio que ayuda</b>'+(f===0?"Tu trayecto no genera emisiones directas. ¡Sigue así!":ah>0?"Ir en autobús en lugar de tu medio actual reduce tu huella anual en "+fmt(ah)+" kg de CO₂.":"Ir caminando eliminaría las emisiones de tu trayecto.");
   $("txt").textContent=a===0?"Tu trayecto no genera emisiones directas. ¡Es la opción más baja!":(u.t>0?"Equivale a "+fmt(a/u.t*100,3)+" % de la huella medida de la universidad (combustibles y electricidad).":"");
-  $("comp").innerHTML=medios.map(function(m,k){return bar(m[0],vals[k]/mx*100,fmt(vals[k])+" kg",k===i)}).join("");
+  $("comp").innerHTML=medios.map(function(m,k){return bar(m[0]+(k===i?" ✓":""),vals[k]/mx*100,fmt(vals[k])+" kg",false,lvl(fm(k)))}).join("");
  }
  var tot=medios.reduce(function(s,m){return s+m[2]},0);
  $("enc").innerHTML=medios.map(function(m){return bar(m[0],m[2]/tot*100,m[2]+" ("+fmt(m[2]/tot*100,1)+" %)")}).join("");
