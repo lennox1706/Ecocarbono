@@ -155,8 +155,8 @@ summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:
 
 <section id="v-encuesta" class="view" hidden>
 <h2>Encuesta</h2>
-<div class="card"><h3>Cómo llegan las personas encuestadas</h3><div id="enc"></div>
-<p class="note">Formulario con 13 respuestas. Es una tendencia, no un dato de toda la universidad.</p></div>
+<p class="note">Formulario con 71 respuestas. Es una tendencia, no un dato de toda la universidad.</p>
+<div id="enc"></div>
 </section>
 
 <section id="v-informacion" class="view" hidden>
@@ -172,7 +172,7 @@ summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:
 <p class="note">Consumos: Registros de consumos varios 2025‑2026 (diésel 19 907,09 l; gasolina 5 858,29 l; electricidad 333 772 kWh).</p>
 <p class="note">Electricidad: 0,114 kg CO₂e/kWh, factor 2024 del IMN (15.ª edición, 2025).</p>
 <p class="note">Agua, papel y residuos: mismo registro de consumos (cuadros 8, 20, 23 y 26, año 2025).</p>
-<p class="note">Encuesta: formulario con 13 respuestas.</p></details>
+<p class="note">Encuesta: formulario con 71 respuestas.</p></details>
 </div>
 </section>
 
@@ -220,7 +220,16 @@ function render(){
   $("comp").innerHTML=medios.map(function(m,k){return bar(m[0]+(k===i?" ✓":""),vals[k]/mx*100,fmt(vals[k])+" kg",false,lvl(fm(k)))}).join("");
  }
  var tot=medios.reduce(function(s,m){return s+m[2]},0);
- $("enc").innerHTML=medios.map(function(m){return bar(m[0],m[2]/tot*100,m[2]+" ("+fmt(m[2]/tot*100,1)+" %)")}).join("");
+ var ENC=[["1. Rol dentro de la universidad",[["Estudiante",47],["Administrativo",17],["Docente",6],["Otro",1]]],
+["2. Rango de edad",[["15-24 años",44],["25-34 años",3],["35-44 años",14],["45 años o más",10]]],
+["3. Medio de transporte principal",[["Autobús",22],["Automóvil propio/compartido",22],["Ninguno",12],["Bicicleta o caminando",7],["Motocicleta",5],["Taxi",2],["Otro",1]]],
+["4. Tiempo para llegar al campus",[["Menos de 15 min",34],["15-30 min",13],["31-60 min",15],["Más de 1 hora",9]]],
+["5. Qué influye más en el transporte",[["Costo",25],["Comodidad",21],["Disponibilidad",13],["Tiempo",8],["Seguridad",2],["Impacto ambiental",2]]],
+["6. ¿Había escuchado «huella de carbono»?",[["Sí",54],["No",17]]],
+["7. Importancia de reducir el impacto ambiental",[["Muy importante",35],["Importante",25],["Neutral",8],["Poco importante",1],["Nada importante",2]]],
+["8. Acciones que realiza (varias respuestas)",[["Apaga luces o equipos",54],["Recicla residuos",39],["Reduce el consumo de energía",38],["Camina o usa bicicleta",32],["Comparte transporte",11],["Ninguna",3]]],
+["9. Principal dificultad para ser sostenible",[["Falta de tiempo",20],["Falta de interés",17],["Falta de información",14],["Costos",9],["Falta de opciones de transporte",7],["Otras respuestas",4]]]];
+ $("enc").innerHTML=ENC.map(function(q){return '<div class="card"><h3>'+q[0]+'</h3>'+q[1].map(function(o){return bar(o[0],o[1]/71*100,o[1]+" ("+fmt(o[1]/71*100,0)+" %)")}).join("")+'</div>'}).join("");
  var items=[["Diésel",u.d],["Gasolina",u.g],["Electricidad",u.e]];
  var uh=items.map(function(x){return bar(x[0],u.t>0?x[1]/u.t*100:0,fmt(x[1]/1000,1)+" t")}).join("");
  $$(".uni").forEach(function(el){el.innerHTML=uh});
